@@ -126,7 +126,7 @@ public class SugarDateTest {
     LocalDateTime defaultAnchor = sd2.getDateTime().withDayOfYear(1).toLocalDate().atStartOfDay();
     long unitsSinceAnchor2 = defaultAnchor.until(sd2.getDateTime(), ChronoUnit.WEEKS);
     long idx2 = unitsSinceAnchor2 / 2;
-    LocalDateTime expected2 = defaultAnchor.plus((idx2 + 1) * 2, ChronoUnit.WEEKS).minusNanos(1);
+    LocalDateTime expected2 = defaultAnchor.plusWeeks((idx2 + 1) * 2).minusNanos(1);
 
     assertEquals(expected2, sd2.window(2, "week").getDateTime());
   }
